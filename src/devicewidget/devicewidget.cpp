@@ -7,6 +7,7 @@
 #include "deviceinfodialog.h"
 #include "inputremappinginfodialog.h"
 #include "lightingwidget.h"
+#include "pairingwidget.h"
 #include "performancewidget.h"
 #include "powerwidget.h"
 
@@ -109,6 +110,17 @@ DeviceWidget::DeviceWidget(libopenrazer::Device *device)
         scrollArea->setWidget(widget);
 
         tabWidget->addTab(scrollArea, tr("Power"));
+    }
+
+    /* Pairing tab */
+    if (PairingWidget::isAvailable(device)) {
+        auto widget = new PairingWidget(device);
+
+        auto scrollArea = new QScrollArea;
+        scrollArea->setWidgetResizable(true);
+        scrollArea->setWidget(widget);
+
+        tabWidget->addTab(scrollArea, tr("Pairing"));
     }
 
     verticalLayout->addWidget(tabWidget);
