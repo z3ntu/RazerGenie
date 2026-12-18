@@ -10,6 +10,8 @@
 
 class QComboBox;
 class QLabel;
+class QTimer;
+class QVBoxLayout;
 
 class PairingWidget : public QWidget
 {
@@ -23,12 +25,19 @@ public:
 
 private:
     QString selectedPid();
+    void refreshPairedDevices();
     void pairDevice();
     void unpairDevice();
+    void unpairPid(const QString &pid);
 
     libopenrazer::Device *device = nullptr;
     QComboBox *deviceComboBox = nullptr;
     QLabel *statusLabel = nullptr;
+    QLabel *pairedHintLabel = nullptr;
+    QWidget *pairSection = nullptr;
+    QWidget *pairedContainer = nullptr;
+    QVBoxLayout *pairedListLayout = nullptr;
+    QTimer *refreshTimer = nullptr;
 };
 
 #endif // PAIRINGWIDGET_H
